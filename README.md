@@ -1,2 +1,2 @@
 # psychwebsite
-christinas psychology project
+index.html
