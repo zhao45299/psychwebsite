@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Under Pressure: The Psychology of Athletic Performance</title>
+  <style>
+    :root{
+      --green:#0b3d2e;
+      --fairway:#1f7a4d;
+      --lime:#b7e36b;
+      --mint:#e9f7ed;
+      --cream:#fffdf4;
+      --sand:#f4ead2;
+      --ink:#102018;
+      --white:#ffffff;
+      --danger:#c84630;
+      --gold:#f3c84b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    header {
+      min-height: 92vh;
+      padding: 42px 8%;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: center;
+      color: white;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(183,227,107,.55), transparent 24%),
+        radial-gradient(circle at 15% 88%, rgba(31,122,77,.65), transparent 30%),
+        linear-gradient(135deg, #061d16 0%, #0b3d2e 52%, #174f38 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    header:after{
+      content:"";
+      position:absolute;
+      left:-8%; right:-8%; bottom:-85px;
+      height:170px;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 18px, rgba(255,255,255,.02) 18px 36px), var(--fairway);
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-2deg);
+    }
+    header > * { position: relative; z-index: 1; }
+    .eyebrow {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--green);
+      padding: 7px 13px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border-radius: 999px;
+      font-size: .78rem;
+    }
+    h1 { font-size: clamp(2.7rem, 6vw, 5.8rem); line-height: .95; margin: 20px 0; letter-spacing: -0.06em; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); line-height: 1.05; margin: 0 0 16px; }
+    h3 { font-size: 1.35rem; margin: 0 0 10px; }
+    p { margin: 0 0 16px; }
+    .lead { font-size: 1.18rem; max-width: 740px; color: #f3fff6; }
+    .hero-card {
+      background: rgba(255,255,255,.11);
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 30px;
+      padding: 28px;
+      backdrop-filter: blur(9px);
+      box-shadow: 0 30px 80px rgba(0,0,0,.28);
+    }
+    .hero-card .score { font-size: 5.4rem; font-weight: 950; color: var(--lime); line-height: 1; margin-bottom: 8px; }
+    nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,253,244,.96);
+      border-bottom: 1px solid #d7e7cd;
+      padding: 12px 8%; display: flex; gap: 12px; flex-wrap: wrap;
+      backdrop-filter: blur(10px);
+    }
+    nav a { text-decoration: none; color: var(--green); border: 1.5px solid var(--green); border-radius: 999px; padding: 7px 12px; font-weight: 800; font-size: .9rem; }
+    nav a:hover { background: var(--green); color: white; }
+    section { padding: 72px 8%; }
+    .cream { background: var(--cream); }
+    .mint { background: var(--mint); }
+    .green-section { background: var(--green); color: white; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .card {
+      background: white; color: var(--ink); border: 2px solid var(--green); border-radius: 24px; padding: 22px;
+      box-shadow: 8px 8px 0 rgba(11,61,46,.92);
+    }
+    .green-section .card { border-color: var(--lime); box-shadow: 8px 8px 0 var(--lime); }
+    .tag { display: inline-block; background: var(--lime); color: var(--green); padding: 4px 10px; border-radius: 999px; font-size: .78rem; font-weight: 900; margin-bottom: 12px; }
+    mark { background: var(--lime); padding: 0 4px; }
+    .interactive { background: var(--cream); color: var(--ink); border: 3px solid var(--lime); border-radius: 30px; padding: 26px; box-shadow: 10px 10px 0 var(--lime); }
+    .slider-row { display:grid; grid-template-columns: 210px 1fr 55px; gap: 14px; align-items:center; margin: 18px 0; }
+    .slider-row label { font-weight: 900; }
+    .slider-row .value-pill { text-align:center; font-weight:900; background: var(--green); color: white; border-radius:999px; padding: 5px 8px; }
+    input[type="range"] { width: 100%; accent-color: var(--fairway); }
+    .meter-scale { display:flex; justify-content:space-between; font-size:.82rem; font-weight:800; color:#335346; margin-top: 20px; }
+    .meter-wrap { height: 40px; background: #edf3eb; border: 2px solid var(--green); border-radius: 999px; overflow: hidden; margin: 6px 0 10px; position:relative; }
+    .meter-wrap:before{ content:"Low"; position:absolute; left:14px; top:7px; z-index:2; font-weight:900; color:#123; font-size:.85rem; }
+    .meter-wrap:after{ content:"High"; position:absolute; right:14px; top:7px; z-index:2; font-weight:900; color:white; font-size:.85rem; }
+    .meter { height: 100%; width: 20%; background: linear-gradient(90deg, #43a95f, #b7e36b, #f3c84b, #f08a34, #c84630); transition: width .25s ease; }
+    .result { font-size: 1.7rem; font-weight: 950; margin-top: 12px; }
+    .factor-grid { display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-top: 18px; }
+    .factor { background:#fff; border:1.5px solid #c9dccb; border-radius:16px; padding:12px; }
+    .factor strong{ display:block; font-size:.86rem; margin-bottom:6px; }
+    .mini-bar{ height:10px; background:#e5eee4; border-radius:999px; overflow:hidden; }
+    .mini-fill{ height:100%; width:50%; background:var(--fairway); transition:.25s; }
+    .tipbox { background: #eff9dc; border-left: 8px solid var(--fairway); padding: 16px; border-radius: 12px; margin-top: 14px; color: var(--ink); }
+    button { border: 2px solid var(--green); background: var(--lime); color: var(--green); padding: 11px 15px; border-radius: 999px; font-weight: 900; cursor: pointer; margin: 6px 6px 6px 0; }
+    button:hover { transform: translateY(-2px); }
+    .tab-buttons { margin-bottom: 16px; }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .flip-card { min-height: 230px; perspective: 1000px; cursor: pointer; }
+    .flip-inner { position: relative; width: 100%; min-height: 230px; transition: transform .6s; transform-style: preserve-3d; }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .front, .back { position: absolute; inset: 0; backface-visibility: hidden; border: 2px solid var(--green); border-radius: 24px; padding: 22px; background: white; box-shadow: 7px 7px 0 var(--green); }
+    .front:after { content:"click to flip"; position:absolute; bottom:14px; right:16px; font-size:.78rem; font-weight:900; color:var(--fairway); text-transform:uppercase; letter-spacing:.04em; }
+    .back { transform: rotateY(180deg); background: #f4ffe5; }
+    .mini { font-size: .9rem; color: #dff5e5; }
+    .scenario { border: 2px dashed var(--green); border-radius: 20px; padding: 18px; margin-top: 18px; background: var(--mint); }
+    .works p { padding-left: 2rem; text-indent: -2rem; margin-bottom: 14px; }
+    footer { padding: 30px 8%; background: #061d16; color: white; }
+
+    .hero-visual { position: relative; min-height: 330px; border-radius: 32px; overflow:hidden; border:1px solid rgba(255,255,255,.22); box-shadow:0 28px 70px rgba(0,0,0,.3); background:#0e5938; }
+    .golf-svg { width:100%; height:100%; display:block; min-height:330px; }
+    .caption { font-size:.84rem; color:#486257; margin-top:8px; font-style:italic; }
+    .visual-grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; align-items:stretch; margin-top:24px; }
+    .visual-card { background:white; border:2px solid var(--green); border-radius:26px; padding:18px; box-shadow:7px 7px 0 rgba(11,61,46,.9); overflow:hidden; }
+    .photo-placeholder { display:grid; place-items:center; min-height:220px; background:linear-gradient(135deg,#dff7ff,#eaffd6 48%,#5aa85d 49%,#1f7a4d); border-radius:20px; color:var(--green); font-weight:900; text-align:center; padding:18px; }
+    .stat-row { display:flex; gap:8px; align-items:flex-end; min-height:170px; padding:15px 8px 0; border-bottom:2px solid var(--green); }
+    .stat { flex:1; background:linear-gradient(180deg,var(--lime),var(--fairway)); border-radius:12px 12px 0 0; display:flex; align-items:flex-start; justify-content:center; color:white; font-weight:900; font-size:.78rem; padding-top:8px; min-height:25px; writing-mode:vertical-rl; text-orientation:mixed; }
+    .legend { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; font-size:.84rem; }
+    .legend span { background:var(--mint); border:1px solid #c4dcc7; padding:5px 8px; border-radius:999px; font-weight:800; }
+    .shot-lab { background:#f9fff0; border:2px solid var(--green); border-radius:26px; padding:22px; box-shadow:7px 7px 0 var(--green); margin-top:24px; }
+    .course-map { height:260px; border-radius:22px; background:linear-gradient(135deg,#2f8b4f,#16643c); position:relative; overflow:hidden; border:2px solid #09402d; }
+    .course-map:before { content:""; position:absolute; width:360px; height:165px; background:#71bd64; border-radius:50%; left:18%; top:38%; transform:rotate(-18deg); box-shadow:inset 0 0 0 12px rgba(255,255,255,.08); }
+    .course-map:after { content:""; position:absolute; width:80px; height:52px; background:#f2e6be; border-radius:50%; right:17%; bottom:16%; transform:rotate(-28deg); }
+    .green-dot { position:absolute; width:90px; height:62px; border-radius:50%; background:#b7e36b; right:12%; top:15%; border:3px solid #eaffd6; }
+    .flag { position:absolute; right:19%; top:12%; width:4px; height:75px; background:#061d16; }
+    .flag:after { content:""; position:absolute; left:4px; top:0; border-top:12px solid transparent; border-bottom:12px solid transparent; border-left:34px solid #f3c84b; }
+    .shot-line { position:absolute; left:12%; bottom:18%; width:66%; height:120px; border-top:5px dashed rgba(255,255,255,.92); border-radius:50%; transform:rotate(-17deg); }
+    .tee { position:absolute; left:11%; bottom:17%; width:22px; height:22px; background:white; border-radius:50%; border:4px solid var(--lime); }
+    .callout { position:absolute; background:white; color:var(--green); border:2px solid var(--green); border-radius:16px; padding:8px 10px; font-size:.82rem; font-weight:900; box-shadow:4px 4px 0 rgba(0,0,0,.2); }
+    .callout.one { left:7%; bottom:27%; }
+    .callout.two { right:8%; top:38%; }
+    @media (max-width: 900px) { .visual-grid { grid-template-columns:1fr; } }
+
+    @media (max-width: 900px) {
+      header, .two, .grid, .factor-grid { grid-template-columns: 1fr; }
+      .slider-row { grid-template-columns: 1fr; gap: 4px; }
+      .hero-card .score { font-size: 3.8rem; }
+      nav { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <span class="eyebrow">AT Psychology Research Product</span>
+      <h1>Under Pressure</h1>
+      <p class="lead">Why do skilled athletes sometimes fall apart when the moment matters most? This website explains how motivation, confidence, self-talk, expertise, biological arousal, and social pressure interact to shape athletic performance.</p>
+      <p class="lead"><strong>Core message:</strong> peak performance is not just physical. Athletes need mental strategies that protect focus, confidence, and automatic execution under pressure.</p>
+    </div>
+    <div>
+      <div class="hero-visual" aria-label="Illustration of a golf green under pressure">
+        <svg class="golf-svg" viewBox="0 0 650 420" role="img">
+          <defs><linearGradient id="sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dff6ff"/><stop offset="1" stop-color="#eaffd6"/></linearGradient><radialGradient id="greenGlow" cx="70%" cy="45%" r="50%"><stop offset="0" stop-color="#b7e36b"/><stop offset="1" stop-color="#23824f"/></radialGradient></defs>
+          <rect width="650" height="420" fill="url(#sky)"/><path d="M0 260 C130 190 235 235 340 206 C470 170 560 200 650 150 L650 420 L0 420 Z" fill="#17663f"/><path d="M70 365 C150 230 310 250 435 205 C540 170 620 200 655 225 L655 420 L20 420 Z" fill="#2f9b59"/><ellipse cx="480" cy="185" rx="118" ry="70" fill="url(#greenGlow)"/><ellipse cx="515" cy="190" rx="18" ry="7" fill="#0b3d2e" opacity=".75"/><line x1="515" y1="75" x2="515" y2="190" stroke="#102018" stroke-width="5"/><path d="M518 76 L590 100 L518 124 Z" fill="#f3c84b"/><circle cx="112" cy="333" r="14" fill="#fff"/><path d="M120 328 C235 215 340 145 515 187" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="18 16" opacity=".95"/>
+          <text x="45" y="75" font-size="28" font-weight="900" fill="#0b3d2e">Under pressure</text><text x="46" y="108" font-size="16" font-weight="700" fill="#0b3d2e">physical skill + mental control</text><g opacity=".92"><rect x="405" y="295" width="190" height="74" rx="18" fill="white"/><text x="424" y="323" font-size="16" font-weight="900" fill="#0b3d2e">Goal:</text><text x="424" y="348" font-size="15" fill="#0b3d2e">one cue, one target,</text><text x="424" y="368" font-size="15" fill="#0b3d2e">one committed swing.</text></g>
+        </svg>
+      </div>
+      <div class="hero-card" style="margin-top:18px;">
+        <div class="score">72</div>
+        <h3>The goal is not “no pressure.”</h3>
+        <p>The goal is learning how to compete with pressure without letting it turn into overthinking, panic, or a performance breakdown.</p>
+        <p class="mini">Audience: student athletes, golf players, coaches, and younger competitors.</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#message">Message</a>
+    <a href="#visuals">Visuals</a>
+    <a href="#research">Research</a>
+    <a href="#meter">Pressure Meter</a>
+    <a href="#strategies">Strategies</a>
+    <a href="#quiz">Quick Check</a>
+    <a href="#references">References</a>
+  </nav>
+
+  <section id="message" class="cream">
+    <div class="two">
+      <div>
+        <h2>The mental side can make or break performance.</h2>
+        <p>In sport, physical skill matters, but it is not the full story. A player can have strong technique and still struggle when pressure increases. Research suggests that motivation, confidence, self-talk, crowd effects, and expert automaticity all help explain why athletes succeed or “choke” in high-pressure moments (Allen, 2006; Allen & Jones, 2014; Gagné & Deci, 2005; Hardy, 2006; Hays et al., 2009).</p>
+        <p>For golfers, this is especially relevant because the sport gives athletes time to think before every shot. That thinking can help if it is focused and useful, but it can hurt performance if it turns into fear, self-doubt, or trying to control movements that should already be automatic.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Research Question</span>
+        <p><strong>How do intrinsic motivation and cognitive strategies, such as self-talk, influence athletic performance under pressure, and how do social and biological factors contribute to performance breakdown in skilled athletes?</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="visuals" class="mint">
+    <h2>Golf visuals: pressure in a real round</h2>
+    <p>These original visuals make the research easier for student athletes to understand. You can also replace the placeholder with your own golf photo to make the project feel more personal.</p>
+    <div class="visual-grid">
+      <div class="visual-card">
+        <div class="course-map" aria-label="Golf hole strategy map"><div class="green-dot"></div><div class="flag"></div><div class="shot-line"></div><div class="tee"></div><div class="callout one">pressure rises before the shot</div><div class="callout two">self-talk cue protects focus</div></div>
+        <p class="caption">Visual idea: a golfer under pressure does not need more thoughts; they need a clearer target and a repeatable routine.</p>
+      </div>
+      <div class="visual-card">
+        <h3>Concept data: factors that change breakdown risk</h3>
+        <div class="stat-row" aria-label="Conceptual bar chart of performance factors"><div class="stat" style="height:145px">Pressure</div><div class="stat" style="height:132px">Overthinking</div><div class="stat" style="height:104px">Low confidence</div><div class="stat" style="height:78px">Weak cue</div><div class="stat" style="height:55px">Low motivation</div></div>
+        <div class="legend"><span>Higher bar = more risk</span><span>Source-based concept chart</span></div>
+        <p class="caption">This chart summarizes the research pattern: pressure and overthinking increase risk, while confidence, helpful self-talk, and intrinsic motivation reduce risk (Gagné & Deci, 2005; Hardy, 2006; Hays et al., 2009).</p>
+      </div>
+    </div>
+    <div class="shot-lab">
+      <h3>Personal photo slot</h3>
+      <div class="photo-placeholder">Add your own golf photo here in Google Sites<br><span style="font-weight:600;">Example: pre-shot routine, putting green, tournament bag, scorecard, or range practice.</span></div>
+      <p class="caption">Using one real photo from your golf experience will make the website look less generic and more connected to your own audience.</p>
+    </div>
+  </section>
+
+  <section id="research" class="mint">
+    <h2>What the research shows</h2>
+    <p>Click each card to flip it. Each card connects one psychological factor to athletic performance under pressure.</p>
+    <div class="grid">
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="front"><span class="tag">Motivation</span><h3>Intrinsic motivation protects persistence.</h3><p>Motivation changes whether pressure feels meaningful or forced.</p></div>
+          <div class="back"><p>Self-Determination Theory explains that people perform and persist better when motivation feels autonomous rather than forced. In sport, athletes are more likely to stay focused when they play because they value the challenge, not only because of trophies, rankings, or pressure (Gagné & Deci, 2005).</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="front"><span class="tag">Confidence</span><h3>Confidence changes how pressure feels.</h3><p>Confidence affects whether an athlete reacts with trust or fear.</p></div>
+          <div class="back"><p>World-class athletes describe confidence as something that affects thoughts, emotions, and behavior. When confidence drops, pressure feels more threatening and athletes may become hesitant or defensive (Hays et al., 2009).</p></div>
+        </div>
+      </div>
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="front"><span class="tag">Self-talk</span><h3>Self-talk directs attention.</h3><p>The words athletes say to themselves can guide focus.</p></div>
+          <div class="back"><p>Self-talk can be motivational or instructional. Helpful self-talk gives the athlete a clear cue, such as “smooth tempo” or “commit,” instead of letting the brain spiral into fear-based thoughts (Hardy, 2006).</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Expertise</span>
+        <h3>Experts should not over-control everything.</h3>
+        <p>As athletes become more skilled, many movements become automatic. A skilled golfer may perform worse if they suddenly tries to consciously control every part of their swing under pressure (Allen, 2006).</p>
+      </div>
+      <div class="card">
+        <span class="tag">Social Pressure</span>
+        <h3>Crowds can help or hurt.</h3>
+        <p>Home advantage research shows that familiarity and support can help athletes, but social expectation can also increase pressure. Supportive attention can become stressful when athletes feel they must perform perfectly (Allen & Jones, 2014).</p>
+      </div>
+      <div class="card">
+        <span class="tag">Biological Arousal</span>
+        <h3>The body joins the conversation.</h3>
+        <p>Pressure can create physical changes: faster heart rate, muscle tension, shallow breathing, and adrenaline. These responses are not automatically bad, but they become risky when the athlete interprets them as panic instead of readiness (Allen & Jones, 2014).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="meter" class="green-section">
+    <h2>Interactive Pressure Breakdown Meter</h2>
+    <p>Change the sliders to see how risk shifts. The meter is a simplified model based on the research themes: pressure and overthinking increase breakdown risk, while confidence, self-talk, and intrinsic motivation can protect performance (Gagné & Deci, 2005; Hardy, 2006; Hays et al., 2009).</p>
+
+    <div class="interactive">
+      <div class="slider-row">
+        <label for="pressure">External pressure</label>
+        <input id="pressure" type="range" min="0" max="10" value="5" oninput="updateMeter()" aria-label="External pressure slider">
+        <span id="pressureVal" class="value-pill">5/10</span>
+      </div>
+      <div class="slider-row">
+        <label for="confidence">Confidence</label>
+        <input id="confidence" type="range" min="0" max="10" value="6" oninput="updateMeter()" aria-label="Confidence slider">
+        <span id="confidenceVal" class="value-pill">6/10</span>
+      </div>
+      <div class="slider-row">
+        <label for="selftalk">Helpful self-talk</label>
+        <input id="selftalk" type="range" min="0" max="10" value="6" oninput="updateMeter()" aria-label="Helpful self-talk slider">
+        <span id="selftalkVal" class="value-pill">6/10</span>
+      </div>
+      <div class="slider-row">
+        <label for="overthinking">Overthinking</label>
+        <input id="overthinking" type="range" min="0" max="10" value="4" oninput="updateMeter()" aria-label="Overthinking slider">
+        <span id="overthinkingVal" class="value-pill">4/10</span>
+      </div>
+      <div class="slider-row">
+        <label for="motivation">Intrinsic motivation</label>
+        <input id="motivation" type="range" min="0" max="10" value="7" oninput="updateMeter()" aria-label="Intrinsic motivation slider">
+        <span id="motivationVal" class="value-pill">7/10</span>
+      </div>
+
+      <div class="meter-scale"><span>0% Low risk</span><span>50% Moderate</span><span>100% Very high risk</span></div>
+      <div class="meter-wrap"><div id="meterBar" class="meter"></div></div>
+      <div id="riskText" class="result">Moderate breakdown risk</div>
+      <div id="riskExplain" class="tipbox"></div>
+
+      <div class="factor-grid" aria-label="Factor contribution bars">
+        <div class="factor"><strong>Pressure risk</strong><div class="mini-bar"><div id="pressureBar" class="mini-fill"></div></div></div>
+        <div class="factor"><strong>Overthinking risk</strong><div class="mini-bar"><div id="overthinkingBar" class="mini-fill"></div></div></div>
+        <div class="factor"><strong>Confidence protection</strong><div class="mini-bar"><div id="confidenceBar" class="mini-fill"></div></div></div>
+        <div class="factor"><strong>Self-talk protection</strong><div class="mini-bar"><div id="selftalkBar" class="mini-fill"></div></div></div>
+        <div class="factor"><strong>Motivation protection</strong><div class="mini-bar"><div id="motivationBar" class="mini-fill"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="strategies" class="cream">
+    <h2>Pressure reset strategies</h2>
+    <div class="tab-buttons">
+      <button onclick="showTab('before')">Before competition</button>
+      <button onclick="showTab('during')">During a bad hole</button>
+      <button onclick="showTab('after')">After the round</button>
+    </div>
+
+    <div id="before" class="tab active card">
+      <h3>Before competition: build a stable mindset</h3>
+      <p>Use motivation that feels personally meaningful: “I want to test my game” instead of “I must prove myself.” This supports autonomous motivation, which is linked to persistence and performance quality (Gagné & Deci, 2005).</p>
+      <p><strong>Try:</strong> write one process goal, one confidence reminder, and one cue word before teeing off.</p>
+    </div>
+
+    <div id="during" class="tab card">
+      <h3>During a bad hole: reduce overthinking</h3>
+      <p>When pressure spikes, do not analyze your whole swing. Use one simple self-talk cue. Self-talk is most useful when it guides attention toward controllable actions rather than emotional panic (Hardy, 2006).</p>
+      <p><strong>Try:</strong> breathe, choose a target, say “commit,” swing.</p>
+    </div>
+
+    <div id="after" class="tab card">
+      <h3>After the round: reflect without attacking yourself</h3>
+      <p>Confidence is not built by pretending every round was perfect. It is built by identifying what worked, what needs training, and what does not define you as an athlete. Confidence affects cognitive, emotional, and behavioral responses in sport (Hays et al., 2009).</p>
+      <p><strong>Try:</strong> write 2 things you executed well and 1 specific practice focus.</p>
+    </div>
+
+    <div class="scenario">
+      <h3>Golf example</h3>
+      <p><strong>Situation:</strong> You are one shot ahead on the last hole and people are watching.</p>
+      <p><strong>Risky thought:</strong> “Don’t mess this up.”</p>
+      <p><strong>Better cue:</strong> “Pick target. Smooth tempo. Commit.”</p>
+      <p>This works because it shifts attention from fear of the outcome to the action you can control.</p>
+    </div>
+  </section>
+
+  <section id="quiz" class="mint">
+    <h2>Quick check</h2>
+    <p>Click an answer to test the main idea.</p>
+    <div class="card">
+      <h3>Which athlete has the lowest breakdown risk?</h3>
+      <button onclick="quiz('a')">A: High pressure, low confidence, lots of overthinking</button>
+      <button onclick="quiz('b')">B: High pressure, strong confidence, clear self-talk cue</button>
+      <button onclick="quiz('c')">C: Low pressure, no motivation, no strategy</button>
+      <p id="quizResult" class="tipbox">Your answer will appear here.</p>
+    </div>
+  </section>
+
+  <section id="references" class="cream works">
+    <h2>APA References</h2>
+    <p>Allen, M. S. (2006). A cognitive-developmental approach to understanding expertise in sport. <em>The Journal of Education, 187</em>(1), 77–91.</p>
+    <p>Allen, M. S., & Jones, M. V. (2014). The home advantage over the first 20 seasons of the English Premier League: Effects of shirt colour, team ability and time trends. <em>International Journal of Sport and Exercise Psychology, 12</em>(1), 10–18.</p>
+    <p>Gagné, M., & Deci, E. L. (2005). Self-determination theory and work motivation. <em>Journal of Organizational Behavior, 26</em>(4), 331–362. https://doi.org/10.1002/job.322</p>
+    <p>Hardy, J. (2006). Speaking clearly: A critical review of the self-talk literature. <em>Psychology of Sport and Exercise, 7</em>(1), 81–97. https://doi.org/10.1016/j.psychsport.2005.04.002</p>
+    <p>Hays, K., Thomas, O., Maynard, I., & Bawden, M. (2009). The role of confidence in world-class sport performance. <em>Journal of Sports Sciences, 27</em>(11), 1185–1199. https://doi.org/10.1080/02640410903089798</p>
+  </section>
+
+  <footer>
+    <p><strong>Final takeaway:</strong> athletic breakdown is not weakness. It can happen when pressure, biology, attention, and social expectations overwhelm automatic skill. Strong athletes train both the physical game and the mental game.</p>
+  </footer>
+
+  <script>
+    function updateMeter() {
+      const pressure = Number(document.getElementById('pressure').value);
+      const confidence = Number(document.getElementById('confidence').value);
+      const selftalk = Number(document.getElementById('selftalk').value);
+      const overthinking = Number(document.getElementById('overthinking').value);
+      const motivation = Number(document.getElementById('motivation').value);
+
+      document.getElementById('pressureVal').textContent = pressure + '/10';
+      document.getElementById('confidenceVal').textContent = confidence + '/10';
+      document.getElementById('selftalkVal').textContent = selftalk + '/10';
+      document.getElementById('overthinkingVal').textContent = overthinking + '/10';
+      document.getElementById('motivationVal').textContent = motivation + '/10';
+
+      document.getElementById('pressureBar').style.width = (pressure * 10) + '%';
+      document.getElementById('overthinkingBar').style.width = (overthinking * 10) + '%';
+      document.getElementById('confidenceBar').style.width = (confidence * 10) + '%';
+      document.getElementById('selftalkBar').style.width = (selftalk * 10) + '%';
+      document.getElementById('motivationBar').style.width = (motivation * 10) + '%';
+
+      let risk = (pressure * 10) + (overthinking * 9) - (confidence * 6) - (selftalk * 5) - (motivation * 3) + 45;
+      risk = Math.max(0, Math.min(100, Math.round(risk)));
+
+      document.getElementById('meterBar').style.width = risk + '%';
+
+      let label, explanation;
+      if (risk < 30) {
+        label = 'Low breakdown risk';
+        explanation = 'Your mental conditions are protective: confidence, self-talk, and intrinsic motivation are helping balance the pressure.';
+      } else if (risk < 60) {
+        label = 'Moderate breakdown risk';
+        explanation = 'Pressure is present, but it is still manageable. Use a simple cue, breathe slowly, and focus on the next controllable action.';
+      } else if (risk < 80) {
+        label = 'High breakdown risk';
+        explanation = 'Overthinking and external pressure are starting to outweigh confidence. Simplify: one target, one cue, one committed swing.';
+      } else {
+        label = 'Very high breakdown risk';
+        explanation = 'This is the danger zone for choking. Stop analyzing mechanics, regulate breathing, and return to automatic routines.';
+      }
+
+      document.getElementById('riskText').textContent = label + ' — ' + risk + '%';
+      document.getElementById('riskExplain').textContent = explanation;
+    }
+
+    function showTab(id) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function quiz(answer) {
+      const result = document.getElementById('quizResult');
+      if (answer === 'b') {
+        result.textContent = 'Correct. Pressure is not automatically bad when the athlete has confidence, helpful self-talk, and a controllable focus.';
+      } else if (answer === 'a') {
+        result.textContent = 'Not quite. This athlete has multiple risk factors: low confidence and high overthinking can make pressure feel threatening.';
+      } else {
+        result.textContent = 'Not quite. Low pressure helps, but low motivation and no strategy can still reduce focus and persistence.';
+      }
+    }
+
+    updateMeter();
+  </script>
+</body>
+</html>
